@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 4.4)
+project(AoC2026)
+
+set(CMAKE_CXX_STANDARD 20)
+
+add_executable(day1_part1 Day1/Part1/main.cpp)
+
