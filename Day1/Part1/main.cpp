@@ -32,13 +32,13 @@ int main() {
     //Go through all the <ID, count> pairs
     for (auto & ID : IDs)
     {
-        //if number of occurrences is less than the 3rd max, simply skip to next element
+        //if number of occurrences is more than the 3rd min, simply skip to next element
         if (ID.second < max.back().second)
         {
             continue;
         }
 
-        //else find the first max less than the current ID's count, insert the pair before it, and then pop to ensure we are only tracking 3 maxes.
+        //else find the first min more than the current ID's count, insert the pair before it, and then pop to ensure we are only tracking 3 maxes.
         for (auto it = max.begin(); it != max.end(); ++it)
         {
             if (ID.second > it->second)
