@@ -19,9 +19,12 @@ public:
     explicit Matrix<T>(int h, int w, T elem);
     void set(int x, int y, T elem);
     void set(const std::pair<int,int> &coord, T elem);
-    T get(int x, int y);
-    T get(const std::pair<int,int> &coord);
+    [[nodiscard]] T get(int x, int y);
+    [[nodiscard]] T get(const std::pair<int,int> &coord);
     void print();
+    [[nodiscard]] int getHeight() const;
+    [[nodiscard]] int getWidth() const;
+
 };
 
 template<typename T>
@@ -96,6 +99,18 @@ void Matrix<T>::print()
         }
         std::cout << std::endl;
     }
+}
+
+template<typename T>
+int Matrix<T>::getHeight() const
+{
+    return height;
+}
+
+template<typename T>
+int Matrix<T>::getWidth() const
+{
+    return width;
 }
 
 
