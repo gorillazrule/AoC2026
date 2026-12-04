@@ -3,7 +3,14 @@ project(AoC2026)
 
 set(CMAKE_CXX_STANDARD 20)
 
+add_library(matrix INTERFACE)
+target_sources(matrix INTERFACE Includes/Matrix.h)
+target_include_directories(matrix INTERFACE "${PROJECT_SOURCE_DIR}/Includes")
+
 add_executable(day1_part1 Day1/Part1/main.cpp)
 add_executable(day1_part2 Day1/Part2/main.cpp)
 add_executable(day2_part1 Day2/Part1/main.cpp)
 add_executable(day2_part2 Day2/Part2/main.cpp)
+
+add_executable(matrix_testing Testing/MatrixTest.cpp)
+target_link_libraries(matrix_testing matrix)

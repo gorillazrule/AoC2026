@@ -1,0 +1,102 @@
+#ifndef AOC2026_MATRIX_H
+#define AOC2026_MATRIX_H
+
+#include <vector>
+#include <fstream>
+#include <iostream>
+
+template <typename T>
+class Matrix
+{
+private:
+    std::vector<T> data;
+    int height;
+    int width;
+
+public:
+    explicit Matrix<T>(std::ifstream &input, T (*interpret)(char));
+    explicit Matrix<T>(std::ifstream &input);
+    explicit Matrix<T>(int h, int w, T elem);
+    void set(int x, int y, T elem);
+    void set(const std::pair<int,int> &coord, T elem);
+    T get(int x, int y);
+    T get(const std::pair<int,int> &coord);
+    void print();
+};
+
+template<typename T>
+Matrix<T>::Matrix(std::ifstream &input, T (*interpret)(char))
+{
+    std::string line;
+    width = 0;
+    height = 0;
+
+    while (getline(input,line))
+    {
+        if (width == 0)
+        {
+            width = line.size();
+        }
+
+        for (char c : line)
+        {
+            data.push_back(interpret(c));
+        }
+
+        ++height;
+    }
+
+}
+
+template<typename T>
+Matrix<T>::Matrix(std::ifstream &input) : Matrix(input, [](char c) {return c;}) {}
+
+template<typename T>
+Matrix<T>::Matrix(const int h, const int w, T elem)
+{
+    height = h;
+    width = w;
+    data.resize(w*h);
+
+    std::fill(data.begin(),data.end(), elem);
+}
+
+template<typename T>
+void Matrix<T>::set(const int x, const int y, T elem)
+{
+    data.at(y * width + x) = elem;
+}
+
+template<typename T>
+void Matrix<T>::set(const std::pair<int, int> &coord, T elem)
+{
+    this->set(coord.first, coord.second, elem);
+}
+
+template<typename T>
+T Matrix<T>::get(const int x, const int y)
+{
+    return data.at(y * width + x);
+}
+
+template<typename T>
+T Matrix<T>::get(const std::pair<int, int> &coord)
+{
+    return this->get(coord.first, coord.second);
+}
+
+template<typename T>
+void Matrix<T>::print()
+{
+    for (int j = 0; j < height; ++j)
+    {
+        for (int i = 0; i < width; ++i)
+        {
+            std::cout << this->get(i,j);
+        }
+        std::cout << std::endl;
+    }
+}
+
+
+#endif //AOC2026_MATRIX_H
