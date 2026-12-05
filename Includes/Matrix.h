@@ -24,6 +24,8 @@ public:
     void print();
     [[nodiscard]] int getHeight() const;
     [[nodiscard]] int getWidth() const;
+    [[nodiscard]] bool inBounds(int x, int y) const;
+    [[nodiscard]] bool inBounds(const std::pair<int,int> &coord) const;
 
 };
 
@@ -79,7 +81,7 @@ void Matrix<T>::set(const std::pair<int, int> &coord, T elem)
 template<typename T>
 T Matrix<T>::get(const int x, const int y)
 {
-    return data.at(y * width + x);
+    return data.at((y * width) + x);
 }
 
 template<typename T>
@@ -111,6 +113,26 @@ template<typename T>
 int Matrix<T>::getWidth() const
 {
     return width;
+}
+
+template<typename T>
+bool Matrix<T>::inBounds(const int x, const int y) const
+{
+    if ( x < 0 || x >= width)
+    {
+        return false;
+    }
+    if (y < 0 || y >= height)
+    {
+        return false;
+    }
+    return true;
+}
+
+template<typename T>
+bool Matrix<T>::inBounds(const std::pair<int, int> &coord) const
+{
+    return this->inBounds(coord.first,coord.second);
 }
 
 

@@ -19,10 +19,13 @@ add_executable(day2_part2 Day2/Part2/main.cpp)
 #Day3
 add_executable(day3_part1 Day3/Part1/main.cpp)
 target_link_libraries(day3_part1 matrix)
+add_executable(day3_part2 Day3/Part2/main.cpp)
+target_link_libraries(day3_part2 matrix)
 
 
 #testing
 add_executable(matrix_testing Testing/MatrixTest.cpp)
 target_link_libraries(matrix_testing matrix)
+
 
 
