@@ -40,7 +40,7 @@ Matrix<T>::Matrix(std::ifstream &input, T (*interpret)(char))
     {
         if (width == 0)
         {
-            width = line.size();
+            width = static_cast<int>(line.size());
         }
 
         for (char c : line)
