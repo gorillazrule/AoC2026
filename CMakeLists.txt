@@ -8,6 +8,10 @@ add_library(matrix INTERFACE)
 target_sources(matrix INTERFACE Includes/Matrix.h)
 target_include_directories(matrix INTERFACE "${PROJECT_SOURCE_DIR}/Includes")
 
+#testing
+add_executable(matrix_testing Testing/MatrixTest.cpp)
+target_link_libraries(matrix_testing matrix)
+
 #Day1
 add_executable(day1_part1 Day1/Part1/main.cpp)
 add_executable(day1_part2 Day1/Part2/main.cpp)
@@ -24,9 +28,9 @@ target_link_libraries(day3_part2 matrix)
 
 #Day4
 add_executable(day4_part1 Day4/Part1/main.cpp)
+add_executable(day4_part2 Day4/Part2/main.cpp)
 
-#testing
-add_executable(matrix_testing Testing/MatrixTest.cpp)
-target_link_libraries(matrix_testing matrix)
+
+
 
 
