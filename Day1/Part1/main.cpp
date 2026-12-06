@@ -6,12 +6,13 @@
 #include <ranges>
 
 
-int main() {
+int main()
+{
     std::ifstream infile("./Day1/Input/input.txt");
 
     std::string line;
 
-    std::map<int,int> IDs;
+    std::map<int, int> IDs;
 
     //Read inputs into map.
     while (std::getline(infile, line))
@@ -20,17 +21,18 @@ int main() {
         if (int id = std::stoi(line); IDs.contains(id))
         {
             IDs[id] = IDs[id] + 1;
-        }
-        else
+        } else
         {
-            IDs.insert(std::pair<int,int>(id,1));
+            IDs.insert(std::pair<int, int>(id, 1));
         }
     }
 
-    std::deque<std::pair<int,int>> max = {std::pair<int,int>(-1,-1),std::pair<int,int>(-1,-1), std::pair<int,int>(-1,-1)};
+    std::deque<std::pair<int, int> > max = {
+        std::pair<int, int>(-1, -1), std::pair<int, int>(-1, -1), std::pair<int, int>(-1, -1)
+    };
 
     //Go through all the <ID, count> pairs
-    for (auto & ID : IDs)
+    for (auto &ID: IDs)
     {
         //if number of occurrences is less than the 3rd max, simply skip to next element
         if (ID.second < max.back().second)
@@ -43,7 +45,7 @@ int main() {
         {
             if (ID.second > it->second)
             {
-                max.insert(it,ID);
+                max.insert(it, ID);
                 max.pop_back();
                 break;
             }

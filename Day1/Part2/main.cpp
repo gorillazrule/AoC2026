@@ -7,12 +7,13 @@
 #include <climits>
 
 
-int main() {
+int main()
+{
     std::ifstream infile("./Day1/Input/input.txt");
 
     std::string line;
 
-    std::map<int,int> IDs;
+    std::map<int, int> IDs;
 
     //Read inputs into map.
     while (std::getline(infile, line))
@@ -21,17 +22,18 @@ int main() {
         if (int id = std::stoi(line); IDs.contains(id))
         {
             IDs[id] = IDs[id] + 1;
-        }
-        else
+        } else
         {
-            IDs.insert(std::pair<int,int>(id,1));
+            IDs.insert(std::pair<int, int>(id, 1));
         }
     }
 
-    std::deque<std::pair<int,int>> min = {std::pair<int,int>(-1,INT_MAX),std::pair<int,int>(-1,INT_MAX), std::pair<int,int>(-1,INT_MAX)};
+    std::deque<std::pair<int, int> > min = {
+        std::pair<int, int>(-1, INT_MAX), std::pair<int, int>(-1, INT_MAX), std::pair<int, int>(-1, INT_MAX)
+    };
 
     //Go through all the <ID, count> pairs
-    for (auto & ID : IDs)
+    for (auto &ID: IDs)
     {
         //if number of occurrences is less than the 3rd min, simply skip to next element
         if (ID.second > min.back().second)
@@ -44,7 +46,7 @@ int main() {
         {
             if (ID.second < it->second)
             {
-                min.insert(it,ID);
+                min.insert(it, ID);
                 min.pop_back();
                 break;
             }
