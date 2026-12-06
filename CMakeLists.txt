@@ -13,22 +13,22 @@ add_executable(matrix_testing Testing/MatrixTest.cpp)
 target_link_libraries(matrix_testing matrix)
 
 #Day1
-add_executable(day1_part1 Day1/Part1/main.cpp)
-add_executable(day1_part2 Day1/Part2/main.cpp)
+add_executable(day1_part1 Day1/Part1/d1_p1.cpp)
+add_executable(day1_part2 Day1/Part2/d1_p2.cpp)
 
 #Day2
-add_executable(day2_part1 Day2/Part1/main.cpp)
-add_executable(day2_part2 Day2/Part2/main.cpp)
+add_executable(day2_part1 Day2/Part1/d2_p1.cpp)
+add_executable(day2_part2 Day2/Part2/d2_p2.cpp)
 
 #Day3
-add_executable(day3_part1 Day3/Part1/main.cpp)
+add_executable(day3_part1 Day3/Part1/d3_p1.cpp)
 target_link_libraries(day3_part1 matrix)
-add_executable(day3_part2 Day3/Part2/main.cpp)
+add_executable(day3_part2 Day3/Part2/d3_p2.cpp)
 target_link_libraries(day3_part2 matrix)
 
 #Day4
-add_executable(day4_part1 Day4/Part1/main.cpp)
-add_executable(day4_part2 Day4/Part2/main.cpp)
+add_executable(day4_part1 Day4/Part1/d4_p1.cpp)
+add_executable(day4_part2 Day4/Part2/d4_p2.cpp)
 
 #Day5
 add_executable(day5_part1 Day5/Part1/d5_p1.cpp)
