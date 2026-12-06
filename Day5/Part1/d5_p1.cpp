@@ -10,7 +10,7 @@
 int calc(int num, const std::string &operation);
 void increment(std::vector<int> &indices, int max);
 int process(const std::vector<std::string>& input);
-void permutations(const std::vector<std::string> &buttons, std::set<int> &values);
+void evaluate(const std::vector<std::string> &buttons, std::set<int> &values);
 void process_input(std::ifstream &in, std::vector<std::string> &buttons);
 int sum(const std::set<int>& values);
 
@@ -24,7 +24,7 @@ int main()
     //Test case
     infile.open("./Day5/Input/test.txt");
     process_input(infile,buttons);
-    permutations(buttons,values);
+    evaluate(buttons,values);
     assert(values.size() == 22);
     std::set<int> check {0, 1, 2, 4, 5, 8, 9, 11, 13, 36, 40, 49, 81, 89, 99, 119, 121, 143, 729, 819, 891, 999};
     assert(values == check);
@@ -36,7 +36,7 @@ int main()
     values.clear();
     infile.open("./Day5/Input/input.txt");
     process_input(infile, buttons);
-    permutations(buttons,values);
+    evaluate(buttons,values);
     std::cout << sum(values) << std::endl;
 
     return 0;
@@ -122,7 +122,7 @@ int process(const std::vector<std::string>& input)
 }
 
 //Modify values to contain the results of all permutations of button presses up to a length of 3
-void permutations(const std::vector<std::string> &buttons, std::set<int> &values)
+void evaluate(const std::vector<std::string> &buttons, std::set<int> &values)
 {
     //Go through permutations of button presses from length 1 to 3
     for (int i = 1; i <= 3; ++i)
