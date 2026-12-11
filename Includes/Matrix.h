@@ -101,6 +101,7 @@ void Matrix<T>::print()
         }
         std::cout << std::endl;
     }
+    std::cout << std::endl << std::endl;
 }
 
 template<typename T>

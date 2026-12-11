@@ -33,3 +33,8 @@ add_executable(day4_part2 Day4/Part2/d4_p2.cpp)
 #Day5
 add_executable(day5_part1 Day5/Part1/d5_p1.cpp)
 add_executable(day5_part2 Day5/Part2/d5_p2.cpp)
+
+#Day6
+add_executable(day6_part1 Day6/Part1/d6_p1.cpp)
+target_link_libraries(day6_part1 matrix)
+
